@@ -4,7 +4,8 @@
 var q=new URLSearchParams(location.search),sid=q.get('session_id')||'',test=q.get('nopixel')==='1',val=q.get('plan')==='basic'?17:27;
 var dest='https://protected-downloads.uberlanpontonobre.workers.dev/thanks?session_id='+encodeURIComponent(sid);
 var go=function(){if(sid)location.replace(dest)};
-if(!test){
+var ok=false;try{ok=localStorage.getItem('ads-consent')==='yes'}catch(e){}
+if(!test&&ok){
 !function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,document,'script','https://connect.facebook.net/en_US/fbevents.js');
 fbq('init','2395535807917538');fbq('track','PageView');
 if(sid&&!sessionStorage.getItem('purchased_'+sid)){try{sessionStorage.setItem('purchased_'+sid,'1')}catch(e){}fbq('track','Purchase',{value:val,currency:'GBP'},{eventID:sid})}
